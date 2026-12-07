@@ -568,6 +568,7 @@ function selectCatalogFood() {
 // MENGHITUNG NUTRISI BERDASARKAN PORSI
 // ==========================================
 
+
 function showResult(foodName, portion = 1) {
     const food = foodDatabase[foodName];
 
@@ -586,28 +587,23 @@ function showResult(foodName, portion = 1) {
             <h3>${foodName}</h3>
             <p>Kategori: ${food.category}</p>
             <p>Jumlah: ${portion} porsi</p>
-
             <h2>${calories} kcal</h2>
-
             <p>Protein: ${protein} gram</p>
             <p>Karbohidrat: ${carbs} gram</p>
             <p>Lemak: ${fat} gram</p>
-
             <small>*Nilai nutrisi merupakan estimasi.</small>
-
             <br><br>
-
             <button id="saveFoodButton">
                 Simpan ke Riwayat
             </button>
         </div>
     `;
-}
+
     document.getElementById("saveFoodButton")
         .addEventListener("click", function() {
             saveFood(foodName, portion);
         });
-
+}
 
 
 
