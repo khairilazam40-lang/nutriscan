@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan - Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .auth-container {
+            max-width: 420px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .auth-container h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .auth-container p {
+            text-align: center;
+            color: gray;
+        }
+
+        .auth-form {
+            margin-top: 25px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .auth-form button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #16a34a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-switch {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .auth-switch a {
+            color: #16a34a;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #authMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then((registration) => {
+                console.log("NutriScan Service Worker aktif:", registration.scope);
+            })
+            .catch((error) => {
+                console.error("Service Worker gagal:", error);
+            });
+    });
+}
+</script>
+
+  
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <h1>Nutri<span>Scan.</span></h1>
+
+        <p>Healthy food, healthy lifestyle.</p>
+
+        <!-- REGISTER -->
+        <div id="registerForm" class="auth-form hidden">
+
+            <h2>Buat Akun</h2>
+
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Nama lengkap"
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Email aktif"
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Password (minimal 6 karakter)"
+            >
+
+            <button onclick="registerUser()">
+                Daftar Sekarang
+            </button>
+
+            <div class="auth-switch">
+                Sudah punya akun?
+                <a onclick="showLogin()">Login</a>
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN -->
+        <div id="loginForm" class="auth-form">
+
+            <h2>Selamat Datang!</h2>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email"
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+            >
+
+            <button onclick="loginUser()">
+                Login
+            </button>
+
+            <div class="auth-switch">
+                Belum punya akun?
+                <a onclick="showRegister()">Daftar</a>
+            </div>
+
+        </div>
+
+        <div id="authMessage"></div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

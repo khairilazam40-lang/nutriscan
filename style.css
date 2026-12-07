@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8faf8;
+    color: #24352a;
+    padding-bottom: 90px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    background: white;
+}
+
+header h2 span,
+.welcome span {
+    color: #42a875;
+}
+
+.profile-btn {
+    border: none;
+    background: #e9f5ed;
+    color: #42a875;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+main {
+    padding: 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.welcome p {
+    color: #849187;
+    font-size: 14px;
+}
+
+.calorie-card {
+    background: #e8f5ec;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    line-height: 2;
+}
+
+.calorie-card h1 {
+    color: #329565;
+}
+
+.progress {
+    background: #d0e5d5;
+    height: 9px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#calorieProgress {
+    background: #42a875;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+}
+
+.scan-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.scan-card i {
+    font-size: 40px;
+    color: #42a875;
+    margin-bottom: 15px;
+}
+
+.scan-card p,
+.tips-card p {
+    color: #849187;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+.scan-card button,
+.camera-box button,
+.catalog button,
+.profile-card button {
+    background: #42a875;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    width: 100%;
+    font-weight: bold;
+}
+
+.tips-card {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+}
+
+.tips-card i {
+    color: #42a875;
+    font-size: 25px;
+}
+
+.camera-box,
+.catalog,
+.profile-card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.camera-box {
+    text-align: center;
+}
+
+.camera-box > i {
+    font-size: 45px;
+    color: #42a875;
+    margin: 20px;
+}
+
+#foodImage,
+.profile-card input,
+.catalog select {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+    background: white;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.result {
+    margin-top: 20px;
+}
+
+.result-card {
+    background: #e8f5ec;
+    padding: 20px;
+    border-radius: 15px;
+    line-height: 2;
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-card > i {
+    font-size: 65px;
+    color: #42a875;
+    margin: 15px;
+}
+
+.history-item {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 5px;
+    box-shadow: 0 -3px 15px #0000000a;
+}
+
+nav button {
+    border: none;
+    background: none;
+    color: #849187;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+}
+
+nav button:focus {
+    color: #42a875;
+}
+
+nav i {
+    font-size: 19px;
+}
+.logout-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.logout-btn:disabled {
+    background-color: #9ca3af;
+}
+
+/* AI FOOD RECOGNITION */
+
+.ai-prediction {
+    background: #f0fdf4;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+}
+
+.ai-prediction p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.ai-prediction button {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.ai-prediction small {
+    color: #777;
+}

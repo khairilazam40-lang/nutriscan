@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriScan - Healthy Lifestyle</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icon -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#16a34a">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+  
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then((registration) => {
+                console.log("NutriScan Service Worker aktif:", registration.scope);
+            })
+            .catch((error) => {
+                console.error("Service Worker gagal:", error);
+            });
+    });
+}
+</script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h2>Nutri<span>Scan.</span></h2>
+        <button onclick="showPage('profile')" class="profile-btn">
+            <i class="fa-solid fa-user"></i>
+        </button>
+    </header>
+
+    <!-- HOME -->
+    <main>
+
+        <section id="home" class="page active">
+
+            <div class="welcome">
+                <p>Welcome back!</p>
+                <h1>Let's eat <span>healthy.</span></h1>
+                <p>Kenali makananmu, jaga kesehatanmu.</p>
+            </div>
+
+            <div class="calorie-card">
+                <p>Kalori Hari Ini</p>
+                <h1 id="totalCalories">0 kcal</h1>
+                <p>Target: 2000 kcal</p>
+
+                <div class="progress">
+                    <div id="calorieProgress"></div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h3>Food Scanner</h3>
+            </div>
+
+            <div class="scan-card">
+                <i class="fa-solid fa-camera"></i>
+                <h3>Scan Your Food</h3>
+                <p>Ambil foto makanan untuk mengetahui nutrisinya.</p>
+
+                <button onclick="showPage('scanner')">
+                    Mulai Scan
+                </button>
+            </div>
+
+            <div class="section-title">
+                <h3>Healthy Tips</h3>
+            </div>
+
+            <div class="tips-card">
+                <i class="fa-solid fa-leaf"></i>
+                <div>
+                    <h4>Eat More Vegetables</h4>
+                    <p>Konsumsi sayuran untuk memenuhi kebutuhan serat.</p>
+                </div>
+            </div>
+
+        </section>
+
+        
+<!-- SCANNER -->
+<section id="scanner" class="page">
+
+    <h2>Food Scanner</h2>
+    <p>Ambil foto atau cari makananmu.</p>
+
+    <div class="camera-box">
+        <i class="fa-solid fa-camera"></i>
+        <p>Scan makanan menggunakan kamera</p>
+
+        <input
+            type="file"
+            id="foodImage"
+            accept="image/*"
+            capture="environment"
+            onchange="previewFood(event)"
+        >
+
+        <img id="preview" alt="Preview makanan">
+
+        <button onclick="analyzeFood()">
+            Analisis Makanan
+        </button>
+    </div>
+
+    <div class="catalog">
+
+        <h3>Cari Makanan</h3>
+
+        <input
+            type="search"
+            id="foodSearch"
+            placeholder="Contoh: Nasi Goreng..."
+            oninput="filterFoodCatalog()"
+        >
+
+        <select id="foodSelect">
+    <option value="">Pilih makanan</option>
+        </select>
+
+        <h3>Jumlah Porsi</h3>
+
+        <select id="foodPortion">
+            <option value="0.5">0,5 Porsi</option>
+            <option value="1" selected>1 Porsi</option>
+            <option value="1.5">1,5 Porsi</option>
+            <option value="2">2 Porsi</option>
+            <option value="3">3 Porsi</option>
+        </select>
+
+        <button onclick="selectCatalogFood()">
+            Hitung Nutrisi
+        </button>
+
+    </div>
+
+    <div id="result" class="result"></div>
+
+</section>
+
+
+        <!-- HISTORY -->
+        <section id="history" class="page">
+
+            <h2>Food History</h2>
+            <p>Riwayat makanan yang kamu konsumsi.</p>
+
+            <div id="historyList"></div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="page">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-card">
+                <i class="fa-solid fa-circle-user"></i>
+
+                <input id="userName" placeholder="Nama kamu">
+                <input id="userAge" type="number" placeholder="Umur">
+                <input id="userHeight" type="number" placeholder="Tinggi badan (cm)">
+                <input id="userWeight" type="number" placeholder="Berat badan (kg)">
+
+                <button onclick="saveProfile()">
+                    Simpan Profil
+                </button>
+              <button onclick="logoutUser()" class="logout-btn">
+    <i class="fas fa-sign-out-alt"></i>
+    Logout
+              </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav>
+        <button onclick="showPage('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+
+        <button onclick="showPage('scanner')">
+            <i class="fa-solid fa-camera"></i>
+            <span>Scan</span>
+        </button>
+
+        <button onclick="showPage('history')">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>History</span>
+        </button>
+
+        <button onclick="showPage('profile')">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Konfigurasi Supabase -->
+<script src="supabase-config.js"></script>
+
+<!-- JavaScript NutriScan -->
+<script src="script.js"></script>
+
+<!-- AI Food Recognition -->
+<script type="module" src="ai-scanner.js"></script>
+
+</body>
+</html>
