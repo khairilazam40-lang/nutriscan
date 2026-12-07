@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "nutriscan-v1";
+const CACHE_NAME = "nutriscan-v2";
 
 const FILES_TO_CACHE = [
     "./",
